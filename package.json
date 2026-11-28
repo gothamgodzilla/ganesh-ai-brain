@@ -11,7 +11,7 @@
     "build": "npm run brain:ui:build",
     "start": "BRAIN_BUILD_ID=${BRAIN_BUILD_ID:-$(git rev-parse --short HEAD 2>/dev/null || echo dev)} node brain-server/index.mjs",
     "dev": "node brain-server/index.mjs",
-    "test": "node --test 'lib/geo-pipeline/*.test.mjs' 'brain-server/test/*.test.mjs'",
+    "test": "node --test 'lib/geo-pipeline/*.test.mjs' 'brain-server/test/*.test.mjs' 'src/agents/prompts.test.mjs'",
     "test:orchestrator": "npx tsx test.ts"
   },
   "dependencies": {

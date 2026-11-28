@@ -6,6 +6,7 @@ Ganesh is designed to expose and consume MCP (Model Context Protocol) tools.
 - Browser / web tools (for Nemesis analysis)
 - GitHub (already connected)
 - Gamma (already connected)
+- SuperMe (Cursor plugin) — real-person profiles. Read `docs/tools/plugins/superme.md`. Human gate before `ask` / `file_upload`. Adaption is a separate plugin; do not substitute it for SuperMe.
 - File system / MongoDB for memory
 - Any SuperClaude-compatible MCP (PAL, Rube, etc.)
 

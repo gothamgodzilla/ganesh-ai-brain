@@ -2,6 +2,10 @@
 
 Central telemetry and multi-agent backend engine for GaneshAI.
 
+## Knowledge index
+
+Start at `docs/00-INDEX.md`. SuperMe plugin rules live at `docs/tools/plugins/superme.md` (human-gated asks).
+
 ## Architecture
 
 - **Host target**: Vercel Serverless Function (`api/index.mjs` wrapping Express `brain-server/index.mjs`) & local runtime.
