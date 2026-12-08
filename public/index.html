@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coexist · Ganesh + Logix · Drone Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lime: {
+              50: '#f7fee7',
+              100: '#ecfccb',
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16',
+              600: '#65a30d',
+              700: '#4d7c0f',
+              900: '#365314'
+            },
+            lilac: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              900: '#581c87'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: linear-gradient(145deg, #0f0a1a 0%, #1a1025 40%, #0c1a0c 100%); }
+    .glow-lime { box-shadow: 0 0 24px rgba(163, 230, 53, 0.25); }
+    .glow-lilac { box-shadow: 0 0 24px rgba(192, 132, 252, 0.25); }
+    .border-mood { border-color: rgba(163, 230, 53, 0.35); }
+  </style>
+</head>
+<body class="h-full text-slate-100 font-sans antialiased">
+  <div class="min-h-full flex">
+    <aside class="w-64 bg-black/40 border-r border-lilac-500/30 p-5 flex flex-col backdrop-blur">
+      <div class="mb-8">
+        <div class="text-[10px] uppercase tracking-[0.2em] text-lilac-300">Coexist LLC</div>
+        <div class="text-xl font-semibold text-lime-400 mt-1">Ganesh + Logix</div>
+        <div class="text-xs text-lilac-200/80">Intelligence Layer · Drone Agents</div>
+      </div>
+      <nav class="space-y-1 flex-1 text-sm">
+        <a href="#overview" class="block px-3 py-2 rounded-lg bg-lime-500/20 text-lime-300 border border-lime-400/30">Fleet Overview</a>
+        <a href="#missions" class="block px-3 py-2 rounded-lg text-lilac-200 hover:bg-lilac-500/10">Missions</a>
+        <a href="#fusion" class="block px-3 py-2 rounded-lg text-lilac-200 hover:bg-lilac-500/10">Sensor Fusion</a>
+        <a href="#compliance" class="block px-3 py-2 rounded-lg text-lilac-200 hover:bg-lilac-500/10">Compliance</a>
+        <a href="#deploy" class="block px-3 py-2 rounded-lg text-lilac-200 hover:bg-lilac-500/10">Global Deploy</a>
+      </nav>
+      <div class="text-[10px] text-lilac-300/60 leading-relaxed">
+        Mood: lime + lilac<br>
+        Domestic preference · Blue UAS aware<br>
+        No airframes owned
+      </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-8 overflow-auto">
+      <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">
+            <span class="text-lime-400">Drone Intelligence</span>
+            <span class="text-lilac-300"> Ops</span>
+          </h1>
+          <p class="text-sm text-slate-400 mt-1">Agentic orchestration · MCP connectors · commercial-first verticals</p>
+        </div>
+        <div class="flex gap-2 items-center">
+          <span class="px-2.5 py-1 text-xs rounded-full bg-lime-500/20 text-lime-300 border border-lime-400/40">All systems nominal</span>
+          <button class="px-4 py-1.5 text-sm font-medium rounded-lg bg-lilac-500 hover:bg-lilac-400 text-white glow-lilac">New Mission</button>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div class="rounded-xl border border-lime-400/30 bg-black/30 p-4 glow-lime">
+          <div class="text-[10px] uppercase tracking-wider text-lime-300/80">Active Agents</div>
+          <div class="text-3xl font-semibold text-lime-400 mt-1">12</div>
+          <div class="text-xs text-lime-200/60">+3 this hour</div>
+        </div>
+        <div class="rounded-xl border border-lilac-400/30 bg-black/30 p-4 glow-lilac">
+          <div class="text-[10px] uppercase tracking-wider text-lilac-300/80">Drone-Hours 24h</div>
+          <div class="text-3xl font-semibold text-lilac-300 mt-1">47.2</div>
+          <div class="text-xs text-lilac-200/60">Usage-based billing</div>
+        </div>
+        <div class="rounded-xl border border-lime-400/30 bg-black/30 p-4">
+          <div class="text-[10px] uppercase tracking-wider text-lime-300/80">Structured Reports</div>
+          <div class="text-3xl font-semibold text-lime-400 mt-1">8</div>
+          <div class="text-xs text-slate-400">Inspection + evidence</div>
+        </div>
+        <div class="rounded-xl border border-lilac-400/30 bg-black/30 p-4">
+          <div class="text-[10px] uppercase tracking-wider text-lilac-300/80">Compliance Score</div>
+          <div class="text-3xl font-semibold text-lilac-300 mt-1">98%</div>
+          <div class="text-xs text-lime-300">Geofence + audit</div>
+        </div>
+      </div>
+
+      <div id="overview" class="rounded-xl border border-lilac-500/25 bg-black/25 overflow-hidden mb-8">
+        <div class="px-4 py-3 border-b border-lilac-500/20 flex justify-between items-center">
+          <h2 class="font-medium text-lilac-200">Designated Agents (Logix)</h2>
+          <span class="text-[10px] text-lime-400/80 uppercase tracking-wider">MCP connectors</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-lilac-900/20 text-lilac-200/70 text-left">
+              <tr>
+                <th class="px-4 py-2.5 font-medium">Agent</th>
+                <th class="px-4 py-2.5 font-medium">Platform</th>
+                <th class="px-4 py-2.5 font-medium">Status</th>
+                <th class="px-4 py-2.5 font-medium">Last Telemetry</th>
+                <th class="px-4 py-2.5 font-medium">Domestic</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-lilac-500/10">
+              <tr class="hover:bg-lime-500/5">
+                <td class="px-4 py-3 font-mono text-lime-300">inspection-alpha</td>
+                <td class="px-4 py-3">Skydio X10</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs bg-lime-500/20 text-lime-300 border border-lime-400/30">in_mission</span></td>
+                <td class="px-4 py-3 text-slate-400">2s ago</td>
+                <td class="px-4 py-3 text-lime-400">Attested</td>
+              </tr>
+              <tr class="hover:bg-lilac-500/5">
+                <td class="px-4 py-3 font-mono text-lilac-300">scout-bravo</td>
+                <td class="px-4 py-3">MAVLink / PX4</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs bg-slate-700/50 text-slate-300">available</span></td>
+                <td class="px-4 py-3 text-slate-400">1m ago</td>
+                <td class="px-4 py-3 text-lime-400">Attested</td>
+              </tr>
+              <tr class="hover:bg-lime-500/5">
+                <td class="px-4 py-3 font-mono text-lime-300">claims-charlie</td>
+                <td class="px-4 py-3">Skydio R10</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs bg-lilac-500/20 text-lilac-300 border border-lilac-400/30">charging</span></td>
+                <td class="px-4 py-3 text-slate-400">12m ago</td>
+                <td class="px-4 py-3 text-lime-400">Attested</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="deploy" class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="rounded-xl border border-lime-400/25 bg-black/25 p-5">
+          <h3 class="text-lime-400 font-medium mb-3">Mood Board</h3>
+          <div class="flex gap-3 mb-3">
+            <div class="flex-1 h-16 rounded-lg bg-lime-400 flex items-end p-2"><span class="text-[10px] text-black font-medium">#a3e635 Lime</span></div>
+            <div class="flex-1 h-16 rounded-lg bg-lilac-400 flex items-end p-2"><span class="text-[10px] text-black font-medium">#c084fc Lilac</span></div>
+          </div>
+          <p class="text-xs text-slate-400">Primary: lime green for status, growth, domestic attestation. Secondary: lilac purple for intelligence, orchestration, Eve runtime.</p>
+        </div>
+        <div class="rounded-xl border border-lilac-400/25 bg-black/25 p-5">
+          <h3 class="text-lilac-300 font-medium mb-3">Publish Path</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>OpenHands CLI = coding harness (Grok brain)</li>
+            <li>Vercel = static + Eve agent deploy surface</li>
+            <li>Team: coexist-intelligence</li>
+            <li>Stack: Tailwind static → optional Eve agents</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="text-[11px] text-slate-500 border-t border-lilac-500/15 pt-4">
+        Coexist · Ganesh + Logix · Intelligence layer only · No physical drone manufacture · Reuses identity / memory / safety
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

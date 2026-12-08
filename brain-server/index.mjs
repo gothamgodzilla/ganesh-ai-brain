@@ -38,6 +38,7 @@ const CONSOLE_DIST = join(ROOT, 'console-dist');
 const DASHBOARD_HTML = join(CONSOLE_DIST, 'index.html');
 const DASHBOARD_FALLBACK = join(ROOT, 'dashboard.html');
 const PITCH_DECK_HTML = join(ROOT, 'pitch-deck.html');
+const HOME_HTML = join(ROOT, '..', 'public', 'index.html');
 const INTRO_RATE = 499;
 const PORT = parseInt(process.env.BRAIN_PORT ?? process.env.PORT ?? '5055', 10);
 const SYNC_SECRET = process.env.BRAIN_SYNC_SECRET?.trim() ?? '';
@@ -201,6 +202,18 @@ function servePitchDeck(_req, res) {
   res.type('html').send(readFileSync(PITCH_DECK_HTML, 'utf8'));
 }
 
+function serveHome(_req, res) {
+  if (!existsSync(HOME_HTML)) {
+    res.status(503).type('html').send('<h1>Homepage missing</h1>');
+    return;
+  }
+  res.type('html').send(readFileSync(HOME_HTML, 'utf8'));
+}
+
+function isBrainClientPath(path) {
+  return path === '/brain' || path.startsWith('/brain/');
+}
+
 function requireDashboardAuth(req, res, next) {
   if (isDashboardHtmlRoute(req) && req.query?.token) {
     if (!checkAuthRateLimit(req, res)) return;
@@ -227,7 +240,11 @@ const BRAIN_BUILD =
   (process.env.VERCEL_GIT_COMMIT_SHA ? process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7) : '') ||
   'luxury-mcp-engine-brain-server';
 
-app.get(['/', '/pitch', '/deck', '/platform', '/showcase'], servePitchDeck);
+// `/` is the public drone page. It is also `public/index.html` in the Vercel
+// output directory, so the CDN serves it when static files win over the
+// catch-all rewrite. This route covers local dev and the rewrite path.
+app.get('/', serveHome);
+app.get(['/pitch', '/deck', '/platform', '/showcase'], servePitchDeck);
 app.post('/api/brain/auth', express.urlencoded({ extended: false }), handleDashboardAuth);
 app.post('/api/brain/logout', handleDashboardLogout);
 app.get(['/brain', '/api/brain'], dashboardGate, serveDashboard);
@@ -385,6 +402,13 @@ app.use((req, res, next) => {
     next();
     return;
   }
+  // Console client paths (/brain/fleets, trailing slash, etc.) stay on the
+  // monitoring app. Asset URLs are absolute under /brain-static, so they are
+  // unaffected by the page URL.
+  if (isBrainClientPath(req.path)) {
+    dashboardGate(req, res, () => serveDashboard(req, res));
+    return;
+  }
   if (req.accepts('html')) {
     servePitchDeck(req, res);
     return;
@@ -426,11 +450,12 @@ if (!process.env.VERCEL && (isDirectRun || process.env.BRAIN_AUTO_LISTEN === '1'
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`🧠 Brain hub (folded) → http://0.0.0.0:${PORT}`);
     if (dashboardAuthConfigured()) {
-      console.log(`   Dashboard: GET  /brain  (POST /api/brain/auth · cookie session)`);
+      console.log(`   Dashboard: GET  /brain  (/brain/* · POST /api/brain/auth · cookie session)`);
     } else {
       console.warn('   ⚠️  DASHBOARD_VIEW_TOKEN unset — lock the telemetry UI in Replit Secrets');
     }
-    console.log(`   Pitch:     GET  /pitch  (/deck · /platform · public /)`);
+    console.log(`   Home:      GET  /       (drone intelligence)`);
+    console.log(`   Pitch:     GET  /pitch  (/deck · /platform · /showcase)`);
     console.log(`   Health:    GET  /api/health`);
     console.log(`   Sync:      POST /api/sync/pipeline`);
     console.log(`   Webhook:   POST /api/v1/stripe/webhook`);

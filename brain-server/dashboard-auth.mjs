@@ -163,7 +163,14 @@ export function wantsHtml(req) {
 }
 
 export function isDashboardHtmlRoute(req) {
-  return req.path === '/brain' || req.path === '/api/brain' || (req.path === '/api/health' && req.query?.ui === '1');
+  const path = req.path || '';
+  // `/brain` and client paths under it. Do not treat `/brain-static` as the console.
+  return (
+    path === '/brain' ||
+    path.startsWith('/brain/') ||
+    path === '/api/brain' ||
+    (path === '/api/health' && req.query?.ui === '1')
+  );
 }
 
 const NOT_CONFIGURED_HTML = `<!DOCTYPE html>
