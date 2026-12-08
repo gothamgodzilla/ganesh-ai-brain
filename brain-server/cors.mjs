@@ -25,7 +25,11 @@ export function hardenedCors() {
         callback(null, true);
         return;
       }
-      callback(new Error('CORS origin not allowed'));
+      // Do not throw. The login form uses Referrer-Policy: no-referrer, so browsers
+      // send Origin: null, and a thrown error becomes HTTP 500 before auth runs.
+      // A rejected origin still gets no Access-Control-Allow-Origin header, so
+      // another site's scripts cannot read the response.
+      callback(null, false);
     },
     credentials: true,
     methods: ['GET', 'POST', 'OPTIONS'],
