@@ -1,0 +1,13 @@
+import React, {useState} from 'react';
+import './CognitiveOS.css';
+const agents=[['Prime','Orchestration'],['Oracle','Evidence retrieval'],['Architect','Engineering'],['Dreamer','Memory replay'],['Sentinel','Independent verification'],['Evolution','Candidate optimization'],['Historian','Telemetry'],['Distribution','Knowledge sharing']];
+export default function CognitiveOS({payload,health,onRefresh,loading}){
+ const [active,setActive]=useState(0),[motion,setMotion]=useState(false);
+ const updated=payload?.system?.updatedAt;
+ return <section className="cog-os" aria-label="Cognitive intelligence console">
+ <header><div><small>MATRYXX LLC / COGNITIVE OS</small><h1>GANESH ∞</h1><p>Mermaid Labradorite · Architecture preview</p></div><button onClick={onRefresh} disabled={loading}>{loading?'Refreshing…':'Refresh telemetry'}</button></header>
+ <div className="cog-grid"><div className="cog-orbit">
+ <svg viewBox="0 0 400 400" role="img" aria-label="Illustrative recursive neural geometry"><defs><linearGradient id="cog-spectrum"><stop stopColor="#00e5ff"/><stop offset=".5" stopColor="#a78bfa"/><stop offset="1" stopColor="#00ffc2"/></linearGradient></defs><g className={motion?'cog-spin':''}>{Array.from({length:12},(_,i)=><ellipse key={i} cx="200" cy="200" rx="155" ry={32+i*5} transform={'rotate('+i*15+' 200 200)'} fill="none" stroke="url(#cog-spectrum)" opacity=".5"/>)}</g><circle cx="200" cy="200" r="47" fill="#111b30" stroke="#67e8f9"/><text x="200" y="206" fill="white" textAnchor="middle" fontSize="18">GANESH</text></svg>
+ <div className="cog-agents" aria-label="Cognitive environments">{agents.map(([name],i)=><button key={name} aria-pressed={active===i} onClick={()=>setActive(i)}>{name}</button>)}</div><button onClick={()=>setMotion(v=>!v)} aria-pressed={motion}>{motion?'Pause motion':'Animate geometry'}</button></div>
+ <article aria-live="polite"><small>SELECTED ENVIRONMENT</small><h2>{agents[active][0]}</h2><p>{agents[active][1]}</p><p>Proposed agent role. Execution and learning telemetry unavailable.</p>{active===7&&<a href="https://github.com/gothamgodzilla/ganesh-ai-brain">Public source repository</a>}<hr/><h3>Evidence ledger</h3><dl><dt>Backend health</dt><dd>{health?.ok===true?'Reported online':health?.ok===false?'Reported unhealthy':'Unavailable'}</dd><dt>Last reported sync</dt><dd>{updated?String(updated):'Unavailable'}</dd><dt>Learning benchmark</dt><dd>Unavailable</dd><dt>Neural geometry</dt><dd>Illustrative, not measured</dd></dl></article></div></section>;
+}

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import CognitiveOS from './CognitiveOS.jsx';
 import GaneshGuruConsole from './GaneshGuruConsole.jsx';
 
 const fetchOpts = { credentials: 'include' };
@@ -59,7 +60,7 @@ export default function App() {
     );
   } else {
     content = (
-      <GaneshGuruConsole payload={payload} health={health} onRefresh={load} loading={loading} />
+      <><CognitiveOS payload={payload} health={health} onRefresh={load} loading={loading} /><GaneshGuruConsole payload={payload} health={health} onRefresh={load} loading={loading} /></>
     );
   }
 
