@@ -32,16 +32,17 @@ export const ganeshMachine = setup({
     captureInput: assign({
       input: ({ event }) => (event as any).value
     }),
+    // When driven by the agent wrapper (agent/wrapper.mjs), INPUT carries the governed run.
     parseIntent: assign({
-      intent: () => "general"
+      intent: ({ context }) => context.input?.intent ?? "general"
     }),
     selectProject: assign({
-      project: () => "GaneshCore"
+      project: ({ context }) => context.input?.agent ?? "GaneshCore"
     }),
     setResult: assign({
-      result: ({ context }) => context.result ?? { ok: true, message: "Ganesh cycle complete" }
+      result: ({ context }) => context.input?.result ?? context.result ?? { ok: true, message: "Ganesh cycle complete" }
     }),
-    markSafe: assign({ safe: true }),
+    markSafe: assign({ safe: ({ context }) => context.safe && (context.input?.safe ?? true) }),
     markUnsafe: assign({ safe: false }),
     logError: ({ context }) => console.error("Ganesh error:", context.error)
   }
@@ -93,6 +94,7 @@ export const ganeshMachine = setup({
         verifying: {
           entry: "markSafe",
           always: [
+            // The parallel Safety region can veto by escalating (FORCE_ERROR sets safe = false).
             { target: "responding", guard: ({ context }) => context.safe },
             { target: "error" }
           ]

@@ -8,6 +8,13 @@ Central telemetry and multi-agent backend engine for GaneshAI.
 - **Persistence**: Supabase Postgres with local file fallback.
 - **Frontend Console**: React Vite console built to `brain-server/console-dist`.
 
+## Agent Wrapper
+
+Governed sub-agents (ContentMonetization, FeatureEvaluator, NemesisBuilder, GaneshCore) behind the six-layer
+GANESH ∞ Evidence Governor, exposed over HTTP (`/api/agent/*`), a CLI (`npm run agent`), an MCP server
+(`npm run mcp`), and the TypeScript `GaneshOrchestrator`. Nothing executes automatically; consequential
+proposals wait for a human decision. See [docs/07-AGENT-WRAPPER.md](docs/07-AGENT-WRAPPER.md).
+
 ## Environment Variables
 
 | Variable Name | Description | Required / Optional |
@@ -24,6 +31,7 @@ Central telemetry and multi-agent backend engine for GaneshAI.
 | `GANESH_AI_BRAIN_URL` | Base URL of the Brain server (e.g., `https://brain.ganesh.guru`) | Optional |
 | `ALLOWED_ORIGINS` | Comma-separated list of allowed CORS origins | Optional |
 | `TRUST_PROXY` | Proxy trust setting (`1`, `true`, or number of hops) | Optional |
+| `GANESH_LLM_PROVIDER` / `GANESH_LLM_MODEL` | Agent wrapper model (`anthropic`, `openai`, `openrouter`, `xai`, `perplexity`, `custom`; default `mock`) plus the provider's API key | Required for real agent answers |
 | `BRAIN_PORT` / `PORT` | Listening port for standalone Node process (default: `5055`) | Optional |
 
 ## Development & Testing
