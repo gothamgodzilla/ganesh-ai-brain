@@ -7,3 +7,4 @@ data/brain/
 .env
 .DS_Store
 *.log
+data/agent-runs/

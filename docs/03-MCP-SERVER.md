@@ -16,10 +16,11 @@ Place in `~/.claude/mcp.json` or your runtime:
   "mcpServers": {
     "ganesh-tools": {
       "command": "node",
-      "args": ["./mcp/ganesh-mcp-server.js"]
+      "args": ["./mcp/ganesh-mcp-server.mjs"]
     }
   }
 }
 ```
 
-Expose tools: `analyze_public_site`, `spawn_subagent`, `update_memory`, `generate_gamma`, `generate_napkin_diagram`.
+Implemented in `mcp/ganesh-mcp-server.mjs`: `ganesh_list_agents`, `ganesh_spawn_subagent`, `ganesh_get_run`, `ganesh_insights`.
+Planned: `update_memory`, `generate_gamma`, `generate_napkin_diagram`. See `docs/07-AGENT-WRAPPER.md`.

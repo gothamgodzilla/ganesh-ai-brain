@@ -1,9 +1,9 @@
 {
   "name": "ganesh-ai-brain",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Ganesh Second Brain — Vercel/Supabase deployable telemetry brain plus hierarchical orchestration",
+  "description": "Ganesh Second Brain \u2014 Vercel/Supabase deployable telemetry brain plus hierarchical orchestration",
   "main": "src/ganeshOrchestrator.ts",
   "scripts": {
     "brain:ui:build": "npm install --prefix brain-server/ui && npm run build --prefix brain-server/ui",
@@ -11,20 +11,29 @@
     "build": "npm run brain:ui:build",
     "start": "BRAIN_BUILD_ID=${BRAIN_BUILD_ID:-$(git rev-parse --short HEAD 2>/dev/null || echo dev)} node brain-server/index.mjs",
     "dev": "node brain-server/index.mjs",
-    "test": "node --test 'lib/geo-pipeline/*.test.mjs' 'brain-server/test/*.test.mjs'",
-    "test:orchestrator": "npx tsx test.ts"
+    "test": "node --test lib/geo-pipeline/*.test.mjs brain-server/test/*.test.mjs agent/test/*.test.mjs",
+    "test:orchestrator": "npx tsx test.ts",
+    "test:agent": "node --test agent/test/*.test.mjs",
+    "agent": "node bin/ganesh-agent.mjs",
+    "mcp": "node mcp/ganesh-mcp-server.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@supabase/supabase-js": "^2.117.2",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "express": "^5.2.1",
     "jose": "^6.2.4",
     "stripe": "^22.2.1",
-    "xstate": "^5.0.0"
+    "xstate": "^5.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "tsx": "^4.0.0",
     "typescript": "^5.0.0"
+  },
+  "bin": {
+    "ganesh-agent": "bin/ganesh-agent.mjs",
+    "ganesh-mcp": "mcp/ganesh-mcp-server.mjs"
   }
 }

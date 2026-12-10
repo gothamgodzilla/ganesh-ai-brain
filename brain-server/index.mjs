@@ -32,6 +32,7 @@ import {
   authenticateDashboardCredential,
 } from './dashboard-auth.mjs';
 import { handlePublicPitchStats } from './pitch-stats.mjs';
+import { mountAgentRoutes } from './agent-routes.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const CONSOLE_DIST = join(ROOT, 'console-dist');
@@ -366,6 +367,8 @@ app.get('/api/monitor/matrix', requireDashboardAuth, (_req, res) => {
     updatedAt: new Date().toISOString(),
   });
 });
+
+mountAgentRoutes(app);
 
 app.use('/assets', (_req, res) => {
   res

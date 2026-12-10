@@ -10,8 +10,8 @@
   ],
   "functions": {
     "api/index.mjs": {
-      "maxDuration": 30,
-      "includeFiles": "{brain-server/*.html,brain-server/console-dist/**,lib/**,contacted-registry.cjs}"
+      "maxDuration": 60,
+      "includeFiles": "{brain-server/*.html,brain-server/console-dist/**,lib/**,agent/**,contacted-registry.cjs}"
     }
   }
 }
